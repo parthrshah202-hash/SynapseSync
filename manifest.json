@@ -2117,6 +2117,105 @@
     "1qv9iJ2FmdqNVvssiTzKrYZ_LUlCOcIN9": {
       "status": "success",
       "content_hash": "a2833ed85a6441451307645e96f38f74314187e153bbe966da4fdf9865da62fa"
+    },
+    "1YooCTKr13sniqEBIXv4D-G4htwNRkSOY": {
+      "status": "success",
+      "content_hash": "889e02e9dbf63345a71d02814ef44945274c1d1b5278b3aceb656934cc17f442"
+    },
+    "1yAbUn5WH2fS5L3KXt3QMPHw4hs63Z8zi": {
+      "status": "needs_review",
+      "content_hash": "cd03990203bf766ed4715a59eb7c193528f2692e3773daaf620278e440cb4749",
+      "payloads": [
+        {
+          "status": "needs_review",
+          "domain": "DSA",
+          "type": "First Solve",
+          "data": {
+            "Problem": "Perfect Squares",
+            "Type": "First Solve",
+            "Date solved": "2026-12-01",
+            "Revision Needed": "Mid",
+            "Gotcha-Point": "This is Minimum Coins in disguise, with squares as coins. Because arr[0] = 1, the first row is always rem / 1 and no divisibility check is needed. Ascending rem in 1D means unbounded, and descending means 0/1.",
+            "Bucket": "4. Unbounded Knapsack",
+            "Optimal Approach": "- Treat it as Minimum Coins: the squares are the coins and n is the amount.\n- Memoize f(i, rem), then convert to tabulation dp[i][rem].\n- Base cases: dp[i][0] = 0, and the first row is rem / 1 = rem.\n- Compress to a 1D array with dp[0] = 0 and the rest set to infinity.\n- Loop over each square, with rem running ascending so squares can be reused.\n- O(n\u221an) time, O(n) space (O(1) space and O(\u221an) time via Legendre's three-square theorem).",
+            "Topic": "Dynamic Programming",
+            "My Mistake": "Base cases returned 1 for i == 0 (instead of rem / arr[0]) and 1 for rem == 0 (instead of 0). Dry-running n = 2 and n = 4 exposed both.",
+            "Brute-Force": "- Generate all perfect squares \u2264 n and use pick/not-pick recursion f(i, rem).\n- Pick keeps the same index (squares are reusable); not-pick moves to i-1.\n- Return the minimum of the two, with base cases at i == 0 and rem == 0.\n- Without memoization this is exponential."
+          },
+          "segment_index": 1,
+          "notion_payload": {
+            "parent": {
+              "type": "data_source_id",
+              "data_source_id": "5b306e0f-9465-83be-afbc-07769bc1c6dd"
+            },
+            "properties": {
+              "Problem Name": {
+                "title": [
+                  {
+                    "text": {
+                      "content": "Perfect Squares"
+                    }
+                  }
+                ]
+              },
+              "Date solved": {
+                "date": {
+                  "start": "2026-12-01"
+                }
+              },
+              "Revision Needed": {
+                "select": {
+                  "name": "Mid"
+                }
+              },
+              "Gotcha-Point": {
+                "rich_text": [
+                  {
+                    "text": {
+                      "content": "This is Minimum Coins in disguise, with squares as coins. Because arr[0] = 1, the first row is always rem / 1 and no divisibility check is needed. Ascending rem in 1D means unbounded, and descending means 0/1."
+                    }
+                  }
+                ]
+              },
+              "Pattern / Bucket": {
+                "multi_select": [
+                  {
+                    "name": "4. Unbounded Knapsack"
+                  }
+                ]
+              },
+              "Optimal Approach": {
+                "rich_text": [
+                  {
+                    "text": {
+                      "content": "- Treat it as Minimum Coins: the squares are the coins and n is the amount.\n- Memoize f(i, rem), then convert to tabulation dp[i][rem].\n- Base cases: dp[i][0] = 0, and the first row is rem / 1 = rem.\n- Compress to a 1D array with dp[0] = 0 and the rest set to infinity.\n- Loop over each square, with rem running ascending so squares can be reused.\n- O(n\u221an) time, O(n) space (O(1) space and O(\u221an) time via Legendre's three-square theorem)."
+                    }
+                  }
+                ]
+              },
+              "My Mistake": {
+                "rich_text": [
+                  {
+                    "text": {
+                      "content": "Base cases returned 1 for i == 0 (instead of rem / arr[0]) and 1 for rem == 0 (instead of 0). Dry-running n = 2 and n = 4 exposed both."
+                    }
+                  }
+                ]
+              },
+              "Brute-Force": {
+                "rich_text": [
+                  {
+                    "text": {
+                      "content": "- Generate all perfect squares \u2264 n and use pick/not-pick recursion f(i, rem).\n- Pick keeps the same index (squares are reusable); not-pick moves to i-1.\n- Return the minimum of the two, with base cases at i == 0 and rem == 0.\n- Without memoization this is exponential."
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "reason": "First Solve entry for 'Perfect Squares' already exists in database (page_id: 42a06e0f-9465-8033-969f-c9382ec24c9d)."
+        }
+      ]
     }
   }
 }
