@@ -2228,6 +2228,101 @@
     "1ziDfiMBMbR2b8UrjyULEoBLRMwDrFP1B": {
       "status": "success",
       "content_hash": "3876811ce224e8fd5cfbb62830627b75b21fa22a6d5e7873db6e286de8623a97"
+    },
+    "1I8yyWn25Fy4d1PSvCIp6x5cA7zTajYbo": {
+      "status": "needs_review",
+      "content_hash": "517df4964a7d0b96e4e328e89c237217905574c4f688438446df571b643d0476",
+      "payloads": [
+        {
+          "status": "needs_review",
+          "domain": "DSA",
+          "type": "First Solve",
+          "data": {
+            "Problem": "Best Time to Buy and Sell Stock with Cooldown",
+            "Type": "First Solve",
+            "Date solved": "2026-12-07",
+            "My Mistake": "Put the i-2 jump on the sell transition instead of the buy (fixed after a hint). Mixed forward and backward state meaning at first. In the O(1) space version, first used only 2 variables with a bogus `temp-1` offset, then overwrote variables before saving their old values and shifted them in the wrong order.",
+            "Brute-Force": "- State f(i, bought): the max profit at the end of day i with holding status bought (0/1), solved by recursion from the back\n- Each state has 2 choices: do nothing, or take the buy/sell action\n- Sell today moves to f(i-1, 1), buy today moves to f(i-2, 0) (the cooldown skip)\n- Base case i < 0: return 0 if not holding, -1e9 if holding\n- O(2^N) time, O(N) stack space",
+            "Gotcha-Point": "The cooldown restricts the buy, not the sell. In a backward recursion, buying on day i must come from f(i-2, 0), because day i-1 could have been the sell day. Also keep the state meaning consistent (\"status at the end of day i\") when writing each transition.",
+            "Topic": "Dynamic Programming",
+            "Revision Needed": "High",
+            "Bucket": "5. DP on Stocks",
+            "Optimal Approach": "- Keep the same recurrence, but cache f(i, bought) in a dp table (memoisation), then convert it to bottom-up tabulation with a 1-shifted base row\n- Observe that row i reads only dp[i-1][0], dp[i-1][1] and dp[i-2][0]\n- Keep only 3 variables: prev2NotHold, prevNotHold, prevHold\n- Per day: save the old prevNotHold in temp, update prevNotHold (uses old prevHold), update prevHold (uses prev2NotHold), then set prev2NotHold = temp\n- Return prevNotHold\n- O(N) time, O(1) space"
+          },
+          "segment_index": 1,
+          "notion_payload": {
+            "parent": {
+              "type": "data_source_id",
+              "data_source_id": "5b306e0f-9465-83be-afbc-07769bc1c6dd"
+            },
+            "properties": {
+              "Problem Name": {
+                "title": [
+                  {
+                    "text": {
+                      "content": "Best Time to Buy and Sell Stock with Cooldown"
+                    }
+                  }
+                ]
+              },
+              "Date solved": {
+                "date": {
+                  "start": "2026-12-07"
+                }
+              },
+              "My Mistake": {
+                "rich_text": [
+                  {
+                    "text": {
+                      "content": "Put the i-2 jump on the sell transition instead of the buy (fixed after a hint). Mixed forward and backward state meaning at first. In the O(1) space version, first used only 2 variables with a bogus `temp-1` offset, then overwrote variables before saving their old values and shifted them in the wrong order."
+                    }
+                  }
+                ]
+              },
+              "Brute-Force": {
+                "rich_text": [
+                  {
+                    "text": {
+                      "content": "- State f(i, bought): the max profit at the end of day i with holding status bought (0/1), solved by recursion from the back\n- Each state has 2 choices: do nothing, or take the buy/sell action\n- Sell today moves to f(i-1, 1), buy today moves to f(i-2, 0) (the cooldown skip)\n- Base case i < 0: return 0 if not holding, -1e9 if holding\n- O(2^N) time, O(N) stack space"
+                    }
+                  }
+                ]
+              },
+              "Gotcha-Point": {
+                "rich_text": [
+                  {
+                    "text": {
+                      "content": "The cooldown restricts the buy, not the sell. In a backward recursion, buying on day i must come from f(i-2, 0), because day i-1 could have been the sell day. Also keep the state meaning consistent (\"status at the end of day i\") when writing each transition."
+                    }
+                  }
+                ]
+              },
+              "Revision Needed": {
+                "select": {
+                  "name": "High"
+                }
+              },
+              "Pattern / Bucket": {
+                "multi_select": [
+                  {
+                    "name": "5. DP on Stocks"
+                  }
+                ]
+              },
+              "Optimal Approach": {
+                "rich_text": [
+                  {
+                    "text": {
+                      "content": "- Keep the same recurrence, but cache f(i, bought) in a dp table (memoisation), then convert it to bottom-up tabulation with a 1-shifted base row\n- Observe that row i reads only dp[i-1][0], dp[i-1][1] and dp[i-2][0]\n- Keep only 3 variables: prev2NotHold, prevNotHold, prevHold\n- Per day: save the old prevNotHold in temp, update prevNotHold (uses old prevHold), update prevHold (uses prev2NotHold), then set prev2NotHold = temp\n- Return prevNotHold\n- O(N) time, O(1) space"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "reason": "First Solve entry for 'Best Time to Buy and Sell Stock with Cooldown' already exists in database (page_id: 42d06e0f-9465-819e-9f5a-f8d402a4a85c)."
+        }
+      ]
     }
   }
 }
