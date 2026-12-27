@@ -2383,6 +2383,105 @@
     "1SdvbYW0UAQjiAOr2KUikwYkN97M8eFDt": {
       "status": "success",
       "content_hash": "619abe11675c4fb4cb4888af5aac3c54b9594828a6734e3c9869b1aa05e3fdae"
+    },
+    "1muUeTtTOq-BhpZO_3l1X0F3GKPx1oXNN": {
+      "status": "success",
+      "content_hash": "ba2a985260ea8ff9b9312dae092c8c69d82e59d45d248b8f59c6a84799f4c5a1"
+    },
+    "1-9av2f3e3KCHEQq4O9Sd5K6VMiCgRDQi": {
+      "status": "needs_review",
+      "content_hash": "92b76436d3db012165069ad5228c2f3b8021a979bb14a58847504a3b7fe9ae69",
+      "payloads": [
+        {
+          "status": "needs_review",
+          "domain": "DSA",
+          "type": "First Solve",
+          "data": {
+            "Problem": "Longest Increasing Subsequence",
+            "Type": "First Solve",
+            "Date solved": "2026-12-27",
+            "My Mistake": "Started with f(i, j) as a range and then compared neighbours. Mixed shifted and unshifted indices in tabulation, put return inside the loop, and started j at 0 instead of -1.",
+            "Topic": "Dynamic Programming",
+            "Brute-Force": "- Recurse from right to left with f(i, j), where j is the index of the last picked element (-1 if none)\n- At each index, notPick, or pick if j == -1 or nums[i] < nums[j]\n- O(2^N) time, O(N) stack space",
+            "Optimal Approach": "- f(i, j) = LIS length in nums[0..i] using only elements smaller than nums[j]\n- Memoize in dp[n][n+1], storing j in column j+1\n- Tabulate with i increasing, writing dp[i+1][j+1] from row i; answer is dp[n][0]\n- Keep only prev and curr rows: O(N\u00b2) time, O(N) space\n- O(N log N) time approach still pending",
+            "Bucket": "LIS",
+            "Revision Needed": "High",
+            "Gotcha-Point": "Compare with the last picked element, not the array neighbour. Shift only the table indices (+1), while loop variables and nums[] keep their memo meaning."
+          },
+          "segment_index": 1,
+          "notion_payload": {
+            "parent": {
+              "type": "data_source_id",
+              "data_source_id": "5b306e0f-9465-83be-afbc-07769bc1c6dd"
+            },
+            "properties": {
+              "Problem Name": {
+                "title": [
+                  {
+                    "text": {
+                      "content": "Longest Increasing Subsequence"
+                    }
+                  }
+                ]
+              },
+              "Date solved": {
+                "date": {
+                  "start": "2026-12-27"
+                }
+              },
+              "My Mistake": {
+                "rich_text": [
+                  {
+                    "text": {
+                      "content": "Started with f(i, j) as a range and then compared neighbours. Mixed shifted and unshifted indices in tabulation, put return inside the loop, and started j at 0 instead of -1."
+                    }
+                  }
+                ]
+              },
+              "Brute-Force": {
+                "rich_text": [
+                  {
+                    "text": {
+                      "content": "- Recurse from right to left with f(i, j), where j is the index of the last picked element (-1 if none)\n- At each index, notPick, or pick if j == -1 or nums[i] < nums[j]\n- O(2^N) time, O(N) stack space"
+                    }
+                  }
+                ]
+              },
+              "Optimal Approach": {
+                "rich_text": [
+                  {
+                    "text": {
+                      "content": "- f(i, j) = LIS length in nums[0..i] using only elements smaller than nums[j]\n- Memoize in dp[n][n+1], storing j in column j+1\n- Tabulate with i increasing, writing dp[i+1][j+1] from row i; answer is dp[n][0]\n- Keep only prev and curr rows: O(N\u00b2) time, O(N) space\n- O(N log N) time approach still pending"
+                    }
+                  }
+                ]
+              },
+              "Pattern / Bucket": {
+                "multi_select": [
+                  {
+                    "name": "LIS"
+                  }
+                ]
+              },
+              "Revision Needed": {
+                "select": {
+                  "name": "High"
+                }
+              },
+              "Gotcha-Point": {
+                "rich_text": [
+                  {
+                    "text": {
+                      "content": "Compare with the last picked element, not the array neighbour. Shift only the table indices (+1), while loop variables and nums[] keep their memo meaning."
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "reason": "First Solve entry for 'Longest Increasing Subsequence' already exists in database (page_id: 44306e0f-9465-8187-bd59-e9a820c9f69b)."
+        }
+      ]
     }
   }
 }
